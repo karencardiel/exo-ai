@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExoAI – Detección de Exoplanetas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🪐 ExoAI – Detección de Exoplanetas con IA</h1>
+        <p>Introduce los valores observados para predecir si es un exoplaneta confirmado o un falso positivo.</p>
+
+        <form action="/predict" method="post" class="form">
+            <input type="number" step="any" name="period" placeholder="Período orbital (días)" required>
+            <input type="number" step="any" name="duration" placeholder="Duración del tránsito (horas)" required>
+            <input type="number" step="any" name="radius" placeholder="Radio planetario (R⊕)" required>
+            <input type="number" step="any" name="temp" placeholder="Temperatura (K)" required>
+            <input type="number" step="any" name="depth" placeholder="Profundidad del tránsito" required>
+            <button type="submit">🔍 Predecir</button>
+        </form>
+
+        {% if result %}
+        <div class="result">
+            <h2>Resultado: {{ result }}</h2>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
